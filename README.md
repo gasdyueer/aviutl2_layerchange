@@ -20,12 +20,22 @@ AviUtl2 图层合并插件（`.aux2`）：**选中多个对象 → 右键 → �
 
 需要 AviUtl2 2.x（开发环境为 2.1.20）。
 
-1. 编译（见下）或用发布包里的 `LayerChange.aux2`
-2. 复制 `LayerChange.aux2` 到 `%ProgramData%\aviutl2\Plugin\`
-3. 复制 `Language\*.aul2` 到 `%ProgramData%\aviutl2\Language\`
-4. 重启 AviUtl2
+**方式一：拖入安装（推荐）**
 
-卸载：删掉上面这些文件即可，不写注册表、不改配置。
+1. 从 Releases 下载 `LayerChange.au2pkg.zip`
+2. 直接拖到 AviUtl2 的预览画面上
+3. 按提示确认，重启 AviUtl2
+
+装好后文件落在 `Plugin\LayerChange\LayerChange.aux2` 和 `Language\*.aul2`，卸载在 AviUtl2 的包管理里删掉即可，不写注册表、不改配置。
+
+**方式二：手动复制**
+
+```
+LayerChange.aux2      → %ProgramData%\aviutl2\Plugin\LayerChange\
+Language\*.aul2       → %ProgramData%\aviutl2\Language\
+```
+
+> 两种方式别同时用，`Plugin\` 下留一份就够，重复会加载两次。
 
 ## 编译
 
@@ -40,6 +50,25 @@ cmake --build build --config Release
 ```
 
 静态链接 CRT，不依赖 VC++ 运行库。
+
+## 打包发布
+
+`package.bat` 生成 `dist/LayerChange.au2pkg.zip`，结构就是 AviUtl2 的包格式（拖进预览画面即可安装）：
+
+```
+LayerChange.au2pkg.zip
+├── Plugin/LayerChange/LayerChange.aux2
+├── Language/Default.LayerChange.aul2
+├── Language/English.LayerChange.aul2
+├── Language/zh.LayerChange.aul2
+├── package.ini
+└── package.txt
+```
+
+- `package.ini` 的 `[package]` 段定义 `id` / `name` / `information` / `file` / `uninstallSubFolderFile`
+- 只有 `Plugin/` `Script/` `Language/` `Alias/` `Figure/` `Transition/` `Preset/` `Default/` 这些目录下的文件会被安装，其他位置会被忽略
+- `package.txt` 的内容会在安装对话框里显示
+- 包里的路径分隔符用 `/`，安装器自己会转成 `\` 记进 `%ProgramData%\aviutl2\Package\<id>.ini`
 
 ## 实现说明
 
@@ -88,8 +117,10 @@ Language/<语言代码>.LayerChange.aul2     ; 例: zh / English / Default
 ├── src/                    # LayerChange.cpp / LayerChange.rc / resource.h
 ├── sdk/                    # AviUtl2 SDK 头文件 (plugin2.h / config2.h / logger2.h)
 ├── Language/               # Default(日文 key 列表) / English / zh
+├── package/                # 发布包模板 (package.ini / package.txt)
 ├── CMakeLists.txt
-└── build.bat               # 一键编译 + 安装
+├── build.bat               # 一键编译 + 就地安装
+└── package.bat             # 一键生成 dist/LayerChange.au2pkg.zip
 ```
 
 ## 许可

@@ -345,7 +345,7 @@ static void on_object_menu(EDIT_SECTION* edit) {
 //----------------------------------------------------------------------------------
 static COMMON_PLUGIN_TABLE common_plugin_table = {
 	L"LayerChange",
-	L"LayerChange version 0.10 - 選択オブジェクトを同一レイヤーに統合",
+	L"LayerChange version 2.00 - 選択オブジェクトを同一レイヤーに統合",
 };
 
 //----------------------------------------------------------------------------------
