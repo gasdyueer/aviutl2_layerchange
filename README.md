@@ -47,6 +47,17 @@
 
 希望对你有所启发。
 
+## 🧩 AviUtl2 插件版（推荐）
+
+同样的事现在可以直接在 AviUtl2 内完成，不用导出工程、解析 aup2、再重新打开：
+
+**选中多个对象 → 右键 → 「将选中对象合并到同一图层...」**，弹窗里选目标图层、起始帧、排列方式即可。
+
+- 源码与说明：[`plugin/`](./plugin)
+- 原理：`.aux2` 通用插件用 SDK 的 `register_object_menu` + `get_selected_object` + `move_object` 直接改时间线，一次 `call_edit_section` 内的修改自动合并为一次 Undo
+- 有插件版之后，aup2 解析器不再是必需路径（保留给批处理、CI、脚本化场景）
+- 界面支持日文（内置）、英文、中文，通过 `Language/*.aul2` 语言文件切换
+
 ## 🌍 语言选择 (Language Selection)
 
 - **[🇨🇳 简体中文](./README.md)**

@@ -1,0 +1,11 @@
+#pragma once
+
+#define IDD_LAYERCHANGE   101
+
+#define IDC_STATIC_LAYER  1001
+#define IDC_EDIT_LAYER    1002
+#define IDC_STATIC_FRAME  1003
+#define IDC_EDIT_FRAME    1004
+#define IDC_STATIC_MODE   1005
+#define IDC_RADIO_PACK    1006
+#define IDC_RADIO_KEEP    1007

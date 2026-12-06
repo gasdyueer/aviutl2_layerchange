@@ -1,0 +1,14 @@
+[LayerChange.aux2]
+選択オブジェクトを同一レイヤーに統合...=Merge selected objects into one layer...
+移動先レイヤー:=Target layer:
+開始フレーム:=Start frame:
+配置方法=Arrangement
+詰めて配置（隙間なく順番に並べる）=Pack sequentially (no gaps)
+位置を維持（重なる場合はスキップ）=Keep positions (skip overlaps)
+OK=OK
+キャンセル=Cancel
+レイヤー統合=Merge layers
+レイヤー番号が正しくありません。=Invalid layer number.
+編集中のため実行できませんでした。=Cannot run while outputting or busy.
+レイヤー %d に %d 個のオブジェクトを移動しました。=Layer %d: moved %d object(s).
+%d 個は重なるため移動できませんでした。=%d object(s) could not be moved due to overlap.

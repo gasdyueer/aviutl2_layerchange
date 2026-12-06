@@ -48,6 +48,17 @@ The following shows the structure of AUP2 data organization:
 
 Hope this inspires you.
 
+## 🧩 AviUtl2 plugin (recommended)
+
+The same job can now be done inside AviUtl2 itself — no exporting the project, no AUP2 parsing, no reopening afterwards:
+
+**Select multiple objects → right-click → "Merge selected objects into one layer..."**, then choose the target layer, the start frame and the arrangement mode in the dialog.
+
+- Source and details: [`plugin/`](./plugin)
+- How it works: a `.aux2` general-purpose plugin uses the SDK's `register_object_menu` + `get_selected_object` + `move_object` to edit the timeline directly; every change made inside one `call_edit_section` callback is merged into a single undo step
+- With the plugin available, the AUP2 parser is no longer the required path (it stays useful for batch, CI and scripted workflows)
+- UI is available in Japanese (built in), English and Chinese via `.aul2` language files
+
 ## 🌍 Language Selection
 - [简体中文](./README.md) | [English](./README_en.md) | [日本語](./README_jp.md)
 

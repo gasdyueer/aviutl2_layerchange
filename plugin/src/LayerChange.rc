@@ -1,0 +1,19 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+IDD_LAYERCHANGE DIALOGEX 0, 0, 208, 122
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "レイヤー統合"
+FONT 9, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    LTEXT           "移動先レイヤー:", IDC_STATIC_LAYER, 12, 14, 68, 10
+    EDITTEXT        IDC_EDIT_LAYER, 84, 12, 40, 14, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "開始フレーム:", IDC_STATIC_FRAME, 12, 36, 68, 10
+    EDITTEXT        IDC_EDIT_FRAME, 84, 34, 40, 14, ES_AUTOHSCROLL | ES_NUMBER
+    GROUPBOX        "配置方法", IDC_STATIC_MODE, 12, 56, 184, 42
+    CONTROL         "詰めて配置（隙間なく順番に並べる）", IDC_RADIO_PACK, "Button", BS_AUTORADIOBUTTON | WS_GROUP, 20, 69, 172, 10
+    CONTROL         "位置を維持（重なる場合はスキップ）", IDC_RADIO_KEEP, "Button", BS_AUTORADIOBUTTON, 20, 83, 172, 10
+    DEFPUSHBUTTON   "OK", IDOK, 88, 104, 50, 14
+    PUSHBUTTON      "キャンセル", IDCANCEL, 144, 104, 50, 14
+END
