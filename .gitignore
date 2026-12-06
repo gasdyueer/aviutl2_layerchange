@@ -1,12 +1,12 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
+# CMake / MSVC build output
 build/
-dist/
-wheels/
-*.egg-info
+out/
+*.user
 
-# Virtual environments
-.venv
-get-pip.py
+# editors
 .vscode/
+.idea/
+
+# 旧 Python 版遗留的本地文件（已不在版本管理中，仅避免污染 git status）
+.venv/
+get-pip.py
